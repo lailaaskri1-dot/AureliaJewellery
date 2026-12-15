@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurélia Jewellery — Shop fine jewellery online in Pakistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Bridal Sets | Aurélia Jewellery</title>
+</head>
+<body data-page="shop" data-nav="bridal-collection.html" data-collection="bridal-collection">
+  <div id="siteHeader"></div>
+  <section class="page-hero" style="padding:44px 0 34px;background:#fff;">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Bridal Sets</span></div>
+      <p class="eyebrow" style="justify-content:center">Collection</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Bridal Sets</h1>
+      <p>Complete bridal jewellery for your special day.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <div class="shop-layout">
+        <aside class="filters" id="filtersPanel" aria-label="Filters">
+          <div class="filter-block">
+            <h4>Search</h4>
+            <input type="search" id="shopSearch" placeholder="Search..." aria-label="Search products">
+          </div>
+          <div class="filter-block">
+            <h4>Category</h4>
+            <ul class="filter-list">
+              <li><label><input type="checkbox" class="filter-cat" value="rings"> Rings</label></li>
+              <li><label><input type="checkbox" class="filter-cat" value="necklaces"> Necklaces / Pendants</label></li>
+              <li><label><input type="checkbox" class="filter-cat" value="earrings"> Earrings</label></li>
+              <li><label><input type="checkbox" class="filter-cat" value="bracelets-bangles"> Bracelets &amp; Bangles</label></li>
+              <li><label><input type="checkbox" class="filter-cat" value="bridal-collection"> Bridal / Sets</label></li>
+            </ul>
+          </div>
+          <div class="filter-block">
+            <h4>Material</h4>
+            <ul class="filter-list">
+              <li><label><input type="checkbox" class="filter-mat" value="gold"> Gold</label></li>
+              <li><label><input type="checkbox" class="filter-mat" value="diamond"> Diamond</label></li>
+              <li><label><input type="checkbox" class="filter-mat" value="pearl"> Pearl</label></li>
+              <li><label><input type="checkbox" class="filter-mat" value="kundan"> Kundan / Polki</label></li>
+            </ul>
+          </div>
+          <div class="filter-block">
+            <h4>Price (PKR)</h4>
+            <div class="price-inputs">
+              <input type="number" id="minPrice" placeholder="Min" min="0" aria-label="Minimum price">
+              <input type="number" id="maxPrice" placeholder="Max" min="0" aria-label="Maximum price">
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-outline btn-sm" id="clearFilters" type="button">Clear Filters</button>
+          </div>
+        </aside>
+        <div>
+          <div class="shop-topbar">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-sm mobile-filter-toggle" id="mobileFilterToggle" type="button">Filters</button>
+              <p id="resultCount">0 pieces</p>
+            </div>
+            <div class="shop-sort">
+              <label for="sortSelect">Sort by</label>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest</option>
+                <option value="bestselling">Bestselling</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="shopGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="siteFooter"></div>
+  <script src="app.js"></script>
+</body>
+</html>

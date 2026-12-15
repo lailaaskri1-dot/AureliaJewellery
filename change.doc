@@ -1,0 +1,247 @@
+# Build a Complete Premium Jewellery E-Commerce Website
+
+Act as a senior UI/UX designer, full-stack developer, and e-commerce specialist. Build a complete, professional, luxury jewellery e-commerce website from scratch. Do not create just a landing page or static UI. I need a fully functional, responsive online jewellery store.
+
+## 1. Brand Identity & Design
+
+Create a premium jewellery brand with an elegant, memorable brand name and luxury visual identity.
+
+Design theme:
+- Primary colors: Champagne Gold, Deep Black, Ivory and Warm White.
+- Elegant typography with premium serif headings.
+- Minimal, luxurious and sophisticated appearance.
+- Smooth animations, transitions and hover effects.
+- Premium product cards with beautiful photography.
+- Clean spacing and professional layouts.
+- Inspired by high-end jewellery brands such as Cartier, Tiffany & Co. and Tanishq, but create an original design.
+
+Avoid generic AI-generated website layouts.
+
+## 2. Images & Product Photography
+
+IMPORTANT: Do not leave empty image placeholders.
+
+You must automatically find and use suitable, high-quality jewellery photographs for the entire website.
+
+Use relevant professional jewellery photography for:
+- Gold necklaces
+- Diamond rings
+- Engagement rings
+- Earrings
+- Bracelets
+- Bangles
+- Bridal jewellery sets
+- Pendant collections
+- Luxury jewellery lifestyle photography
+- Homepage hero banners
+
+Use high-resolution images from reliable royalty-free image sources such as Unsplash or other suitable image providers.
+
+Requirements:
+- Every product must have a relevant image.
+- Images must match the product names.
+- Use different images for different products.
+- Maintain consistent image aspect ratios.
+- No broken image links.
+- No random fashion or unrelated images.
+- If an image fails, provide a graceful fallback.
+
+## 3. Website Pages
+
+Create the following complete pages:
+
+1. Home
+2. Shop All
+3. Gold Jewellery
+4. Diamond Jewellery
+5. Rings
+6. Necklaces
+7. Earrings
+8. Bracelets & Bangles
+9. Bridal Collection
+10. Product Details
+11. Shopping Cart
+12. Checkout
+13. Wishlist
+14. About Us
+15. Contact Us
+16. FAQ
+17. Order Tracking
+
+## 4. Homepage Design
+
+Create a premium homepage containing:
+
+- Announcement bar for special offers.
+- Responsive navigation bar.
+- Brand logo and name.
+- Search icon with functional search.
+- Account and wishlist icons.
+- Shopping cart icon with live item count.
+- Large luxury jewellery hero banner with a beautiful jewellery photograph.
+- Attractive headline: "Timeless Elegance, Crafted to Shine."
+- Shop Now button.
+- Featured Categories section.
+- Best Sellers product collection.
+- New Arrivals section.
+- Exclusive Bridal Collection banner.
+- Promotional offers section.
+- Customer reviews and testimonials.
+- Instagram-inspired gallery.
+- Newsletter subscription.
+- Premium footer with useful links and contact details.
+
+## 5. Product System
+
+Add at least 20 realistic demo products with:
+- Product name.
+- High-quality relevant image.
+- Product price in PKR.
+- Original price and discounted price where applicable.
+- Product description.
+- Category.
+- Available sizes where relevant.
+- Material information.
+- Stock availability.
+- Product ratings.
+
+Use realistic Pakistani jewellery pricing.
+
+Product functionality:
+- Add to Cart.
+- Add to Wishlist.
+- Quantity selector.
+- Product image gallery.
+- Product search.
+- Category filters.
+- Price sorting.
+- Newest and bestselling sorting.
+- Related products.
+- Recently viewed products.
+
+All buttons must work.
+
+## 6. Shopping Cart & Checkout
+
+Implement a functional shopping cart.
+
+Features:
+- Add and remove products.
+- Increase and decrease quantities.
+- Automatically calculate subtotal.
+- Calculate shipping charges.
+- Apply discount coupon codes.
+- Calculate final total.
+- Persist cart data after refreshing the website.
+
+Checkout form:
+- Customer full name.
+- Phone number.
+- Email.
+- Complete delivery address.
+- City.
+- Postal code.
+- Order notes.
+
+Payment options:
+- Cash on Delivery.
+- Bank Transfer.
+- Easypaisa.
+- JazzCash.
+
+For now, implement Cash on Delivery as the working order-placement method. Do not pretend that online payments are integrated unless actual payment gateway credentials are configured.
+
+After placing an order, generate an order confirmation with a unique order ID.
+
+## 7. Admin Dashboard
+
+Create a protected admin dashboard.
+
+Admin features:
+- Dashboard overview.
+- Total orders.
+- Total products.
+- Total sales.
+- Add new products.
+- Edit existing products.
+- Delete products.
+- Upload product images.
+- Manage categories.
+- Manage inventory.
+- View customer orders.
+- Update order status.
+- Manage discount coupons.
+- Manage homepage banners.
+- Manage customer reviews.
+
+The admin should be able to manage the entire store without editing source code.
+
+## 8. Backend & Database
+
+Use Supabase for backend functionality if available.
+
+Implement:
+- Authentication.
+- Customer accounts.
+- Admin authentication and authorization.
+- Products database.
+- Orders database.
+- Customer profiles.
+- Wishlist.
+- Inventory management.
+- Image storage.
+- Contact form submissions.
+
+Use proper database relationships and security policies.
+
+Never expose admin credentials or secret API keys in frontend code.
+
+If backend credentials are unavailable, build the complete frontend and clearly prepare the project for backend connection. Do not fake successful database operations.
+
+## 9. Mobile Responsiveness
+
+The website must work perfectly on:
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android phones.
+- iPhones.
+
+Mobile requirements:
+- Responsive navigation.
+- Mobile hamburger menu.
+- Touch-friendly product cards.
+- Smooth horizontal product sliders.
+- Proper image scaling.
+- No horizontal overflow.
+- Easy-to-use checkout.
+
+## 10. Final Quality Requirements
+
+Before considering the project complete:
+
+- Test every navigation link.
+- Test all buttons.
+- Test add-to-cart functionality.
+- Test wishlist functionality.
+- Test product filtering and searching.
+- Test checkout validation.
+- Test cart persistence.
+- Test mobile responsiveness.
+- Fix console errors.
+- Fix broken images.
+- Ensure all pages are connected.
+- Ensure there are no unfinished sections or dummy buttons.
+
+## MOST IMPORTANT INSTRUCTIONS
+
+1. Build the complete website in this task, not just a homepage preview.
+2. Make your own design decisions without repeatedly asking me questions.
+3. Automatically select and integrate suitable jewellery images.
+4. Prioritize working functionality over decorative elements.
+5. Do not waste time generating unnecessary explanations.
+6. Do not stop after creating the homepage.
+7. Do not leave TODO comments, empty sections or non-functional buttons.
+8. Optimize the implementation to avoid unnecessary files and complexity.
+
+Deliver a polished, production-ready jewellery e-commerce website with a premium luxury appearance.

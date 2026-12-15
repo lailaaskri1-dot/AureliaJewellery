@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurélia Jewels — Fine gold and diamond jewellery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Contact Us | Aurélia Jewels</title>
+</head>
+<body data-page="contact" data-nav="">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Contact</span></div>
+      <p class="eyebrow" style="justify-content:center">We're Here for You</p>
+      <h1>Contact Us</h1>
+      <p>Have a question, a custom request, or need help choosing the perfect piece? We'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-card">
+        <h3>Visit &amp; Connect</h3>
+        <p>Our client care team is happy to assist you with orders, sizing, and bespoke enquiries.</p>
+        <div class="contact-line">
+          <span>Showroom</span>
+          <p>MM Alam Road, Gulberg III<br>Lahore, Pakistan</p>
+        </div>
+        <div class="contact-line">
+          <span>Phone / WhatsApp</span>
+          <p><a href="tel:+923001234567">+92 300 1234567</a></p>
+        </div>
+        <div class="contact-line">
+          <span>Email</span>
+          <p><a href="mailto:hello@aureliajewels.pk">hello@aureliajewels.pk</a></p>
+        </div>
+        <div class="contact-line">
+          <span>Hours</span>
+          <p>Monday – Saturday: 11:00 AM – 8:00 PM<br>Sunday: By appointment</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Send a Message</h3>
+        <div id="contactNote" class="form-note" style="margin-bottom:16px;min-height:0"></div>
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="cName">Full Name *</label><input id="cName" required placeholder="Your name"></div>
+            <div class="field"><label for="cEmail">Email Address *</label><input id="cEmail" type="email" required placeholder="you@example.com"></div>
+            <div class="field full"><label for="cPhone">Phone Number</label><input id="cPhone" placeholder="03XX XXXXXXX"></div>
+            <div class="field full"><label for="cMessage">Message *</label><textarea id="cMessage" required placeholder="How can we help you?" style="min-height:160px"></textarea></div>
+            <div class="field full"><button type="submit" class="btn btn-primary">Send Message</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script src="app.js"></script>
+</body>
+</html>

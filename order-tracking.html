@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurélia Jewels — Fine gold and diamond jewellery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Order Tracking | Aurélia Jewels</title>
+</head>
+<body data-page="tracking" data-nav="">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Order Tracking</span></div>
+      <p class="eyebrow" style="justify-content:center">Track Your Order</p>
+      <h1>Where is My Order?</h1>
+      <p>Enter your Order ID to see the latest status of your Aurélia purchase.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="track-card">
+        <h3>Track Order</h3>
+        <p style="color:var(--muted);margin-top:8px">Your Order ID can be found on your order confirmation page (e.g. AJ-12345678-900).</p>
+        <form class="track-form" id="trackForm">
+          <label class="hidden" for="trackInput">Order ID</label>
+          <input id="trackInput" placeholder="Enter your Order ID" required>
+          <button type="submit" class="btn btn-primary">Track</button>
+        </form>
+        <div class="track-result" id="trackResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script src="app.js"></script>
+</body>
+</html>
