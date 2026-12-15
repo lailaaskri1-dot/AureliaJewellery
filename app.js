@@ -19,7 +19,7 @@ const CATEGORIES = [
   { slug: "bridal-collection", name: "Bridal Collection" }
 ];
 
-const IMG = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+const IMG = (id, w=700, q=60) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=${q}&fm=webp`;
 const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3ede4"/><stop offset="100%" stop-color="#e6d8c2"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="450" cy="520" r="92" fill="none" stroke="#c8a96a" stroke-width="2"/><circle cx="450" cy="520" r="58" fill="none" stroke="#c8a96a" stroke-width="1.5"/><path d="M450 430 L492 500 L450 590 L408 500 Z" fill="none" stroke="#c8a96a" stroke-width="1.5"/><text x="450" y="700" font-family="Georgia,serif" font-size="28" fill="#8a7657" text-anchor="middle" letter-spacing="10">AURELIA</text></svg>');
 
 const DEFAULT_PRODUCTS = [
@@ -83,7 +83,7 @@ function getReviews() {
 function saveReviews(r){ DB.set("aj_reviews", r); }
 function getBanners() {
   return DB.get("aj_banners", [
-    {id:"b1", title:"The Bridal Edit", subtitle:"Heirloom pieces for your most cherished day", image:"https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=1600&q=80", link:"bridal-collection.html", active:true}
+    {id:"b1", title:"The Bridal Edit", subtitle:"Heirloom pieces for your most cherished day", image:"https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=1200&q=62&fm=webp", link:"bridal-collection.html", active:true}
   ]);
 }
 function saveBanners(b){ DB.set("aj_banners", b); }
@@ -101,14 +101,15 @@ function toast(msg){
 }
 function getParam(name){ return new URLSearchParams(location.search).get(name); }
 function productUrl(p){ return `product.html?id=${encodeURIComponent(p.id)}`; }
-function productImage(p, i=0){
+function productImage(p, i=0, size="main"){
   const src = p.images && p.images[i] ? p.images[i] : (p.images && p.images[0]);
   if(!src) return FALLBACK_IMG;
-  if(src.startsWith("http") || src.startsWith("data:") || src.startsWith("assets/")) return src;
-  return IMG(src);
+  if(/^https?:\/\//i.test(src) || src.startsWith("data:")) return src;
+  const dims = size === "thumb" ? [220, 55] : size === "card" ? [600, 58] : [900, 62];
+  return IMG(src, dims[0], dims[1]);
 }
-function imgTag(src, alt, extra=""){
-  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" ${extra}>`;
+function imgTag(src, alt, extra="", cls="product-img"){
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" ${extra}>`;
 }
 function stars(r){
   const full = Math.round(r || 5);
@@ -327,7 +328,7 @@ function productCard(p){
   <article class="product-card">
     <div class="product-media">
       <a href="${productUrl(p)}" aria-label="View ${esc(p.name)}">
-        ${imgTag(productImage(p,0), p.name)}
+        ${imgTag(productImage(p,0,"card"), p.name)}
       </a>
       ${badge}
       <button class="wish-btn ${wished?'active':''}" data-wish-id="${esc(p.id)}" aria-label="Save to wishlist" aria-pressed="${wished}" onclick="toggleWishlist('${esc(p.id)}')">
@@ -488,14 +489,14 @@ function initProductPage(){
   const stockLabel = p.stock > 5 ? `<span style="color:#5E7A5A">In stock</span>` : (p.stock > 0 ? `<span style="color:#A87A4A">Only ${p.stock} left</span>` : `<span style="color:#A44A4A">Out of stock</span>`);
   const thumbs = (p.images||[]).slice(0,4).map((im,i)=>`
     <button class="thumb ${i===0?'active':''}" data-thumb="${i}" aria-label="View image ${i+1}">
-      ${imgTag(productImage(p,i), p.name + ' view ' + (i+1))}
+      ${imgTag(productImage(p,i,"thumb"), p.name + ' view ' + (i+1))}
     </button>`).join("");
-
   wrap.innerHTML = `
-    <div class="gallery">
-      <div class="gallery-main" id="galleryMain">${imgTag(productImage(p,0), p.name, 'id="mainProductImage"')}</div>
-      <div class="gallery-thumbs">${thumbs}</div>
-    </div>
+    <div class="product-detail">
+      <div>
+        <div class="gallery-main" id="galleryMain">${imgTag(productImage(p,0,"main"), p.name, 'id="mainProductImage" fetchpriority="high"')}</div>
+        <div class="gallery-thumbs">${thumbs}</div>
+      </div>
     <div class="pd-info">
       <span class="pd-cat">${esc(p.category)}</span>
       <h1 class="pd-title">${esc(p.name)}</h1>
@@ -540,7 +541,7 @@ function initProductPage(){
       const idx = Number(btn.dataset.thumb);
       const img = document.getElementById("mainProductImage");
       img.style.opacity = "0";
-      setTimeout(()=>{ img.src = productImage(p, idx); img.style.opacity="1"; }, 150);
+      setTimeout(()=>{ img.src = productImage(p, idx, "main"); img.style.opacity="1"; }, 150);
     });
   });
   // qty
